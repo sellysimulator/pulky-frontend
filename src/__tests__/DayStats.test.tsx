@@ -467,3 +467,22 @@ describe('Disruption and shared transport', () => {
     expect(chip.parentElement?.querySelector('.lucide-truck') ?? chip.querySelector('.lucide-truck')).not.toBeNull()
   })
 })
+
+describe('Day stats: who leads on profit so far (spec §8.5, D57)', () => {
+  it('tells the leader, by name only', () => {
+    renderBoard({ view: makeView({ profit_leaders: ['P1'] }) })
+    expect(screen.getByRole('status', { name: 'Leading pulquería' })).toHaveTextContent('You are the leading pulquería')
+  })
+
+  it('names another leader and every tie from the participants', () => {
+    renderBoard({ view: makeView({ profit_leaders: ['P2', 'P3'] }) })
+    expect(screen.getByRole('status', { name: 'Leading pulquería' })).toHaveTextContent(
+      'La Chula and El Tinacal are tied for the lead',
+    )
+  })
+
+  it('shows nothing before day 1 resolves or when the host turned it off (null)', () => {
+    renderBoard({ view: makeView({ profit_leaders: null }) })
+    expect(screen.queryByRole('status', { name: 'Leading pulquería' })).not.toBeInTheDocument()
+  })
+})

@@ -33,6 +33,10 @@ const COPY: Record<string, [string, string]> = {
     'Starting cash',
     'Less cash forces smaller orders and makes futures, which are paid up front, harder to afford.',
   ],
+  show_profit_leader: [
+    'Show the Leading Pulquería',
+    'When on, every player sees which pulquería leads on profit so far after each day, by name only: no amounts and no ranks until the game ends. You see it in the console either way.',
+  ],
   'demand.per_player_peak': [
     'Demand per player on a peak day (λ)',
     "Raises or lowers every day's demand in proportion; the weekday shape stays the same.",

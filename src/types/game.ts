@@ -63,6 +63,8 @@ export interface GameConfig {
   duration_days: number
   starting_cash: number
   random_seed: number | null
+  /** Players see who leads on profit so far (spec §8.5, D57); the host always does. */
+  show_profit_leader: boolean
   demand: {
     per_player_peak: number
     weekday_peak: { from: Weekday; to: Weekday }
@@ -456,6 +458,9 @@ export interface PlayerView {
   market_share: number
   cash: number
   cumulative_profit: number
+  /** The aliases tied for the highest profit so far (spec §8.5, D57): names only, never an amount. Null before
+   * day 1 resolves, once the game is over, and when the host turned `show_profit_leader` off. */
+  profit_leaders?: string[] | null
   tier_plans: IncotermTierPlan[]
   /** Null once the game is over, with `prefill_decision`: there is no day left to decide. */
   order_windows: OrderWindows | null
@@ -521,6 +526,8 @@ export interface HostView {
   market_history?: MarketDay[]
   last_market_day?: MarketDay | null
   leaderboard: LeaderboardRow[]
+  /** As in `PlayerView`, whatever `show_profit_leader` says (spec §12.5). */
+  profit_leaders?: string[] | null
 }
 
 export interface Participant {

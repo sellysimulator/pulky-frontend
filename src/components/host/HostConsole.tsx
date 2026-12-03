@@ -7,6 +7,7 @@ import { weekdayShort } from '../../utils/format'
 import { resultsPath } from '../../utils/resultsPath'
 import Button from '../shared/Button'
 import EndEarlyControl from './EndEarlyControl'
+import LeaderCard from '../game/LeaderCard'
 import EventHistory from './EventHistory'
 import MarketCharts from './MarketCharts'
 import PlayersTable from './PlayersTable'
@@ -66,6 +67,12 @@ export default function HostConsole({
         </div>
       </div>
       {/* Who is still deciding is a question about an open day; once the game is over it has no answer (an early end cancels the pending decisions), so the card is gone rather than wrong. */}
+      {/* Who leads on profit so far, as the players' card says it (spec §8.5): the host sees it even when the players do not. */}
+      <LeaderCard
+        leaders={hostView.profit_leaders}
+        nameOf={(alias) => hostView.players[alias]?.display_name ?? alias}
+        me={null}
+      />
       {finished ? null : <SubmissionTracker hostView={hostView} />}
       <PlayersTable hostView={hostView} histories={histories} />
       <MarketCharts hostView={hostView} histories={histories} config={hostView.config} />

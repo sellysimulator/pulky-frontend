@@ -6,6 +6,7 @@ import { InlineAlert } from '../shared/AlertContainer'
 import Badge from '../shared/Badge'
 import SectionCard from '../shared/SectionCard'
 import StatTile from '../shared/StatTile'
+import LeaderCard from './LeaderCard'
 
 function WeekdayStrip({ multipliers, today }: { multipliers: Record<Weekday, number>; today: Weekday }): ReactElement {
   const todayIndex = WEEKDAYS.indexOf(today)
@@ -49,7 +50,8 @@ interface DayStatsProps {
 export default function DayStats({ view, awaiting, participants }: DayStatsProps): ReactElement {
   const brief: Brief | null = view.brief
   const change = view.yesterday?.reputation_change ?? null
-  const names = awaiting.map((alias) => participants.find((p) => p.alias === alias)?.display_name ?? alias)
+  const nameOf = (alias: string): string => participants.find((p) => p.alias === alias)?.display_name ?? alias
+  const names = awaiting.map(nameOf)
   const waiting = names.length > 0 ? `Waiting for: ${names.join(', ')}` : 'Everyone has submitted.'
 
   return (
@@ -91,6 +93,8 @@ export default function DayStats({ view, awaiting, participants }: DayStatsProps
           />
           <StatTile label="Cash" icon={Wallet} value={formatMoney(view.cash)} />
         </div>
+
+        <LeaderCard leaders={view.profit_leaders} nameOf={nameOf} me={view.alias} />
 
         {brief ? <WeekdayStrip multipliers={brief.weekday_multipliers} today={brief.weekday} /> : null}
 

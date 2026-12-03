@@ -161,7 +161,7 @@ const BODY: ManualPageSpec[] = [
     heading: 'Game',
     content: (
       <>
-        <p>How many pulquerías, for how long, with how much money.</p>
+        <p>How many pulquerías, for how long, with how much money, and whether players see who leads.</p>
         <Settings paths={SECTION_PATHS.game} />
         <p>A game starts with at least 2 players seated, and has at most 12 seats.</p>
       </>

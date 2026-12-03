@@ -62,7 +62,7 @@ const SHOWN_KEYS = [
 
 function sectionOfKey(key: string): Section | null {
   if (key === 'random_seed') return null
-  if (['max_players', 'duration_days', 'starting_cash'].includes(key)) return 'Game'
+  if (['max_players', 'duration_days', 'starting_cash', 'show_profit_leader'].includes(key)) return 'Game'
   const head = key.split('.')[0]
   switch (head) {
     case 'demand':

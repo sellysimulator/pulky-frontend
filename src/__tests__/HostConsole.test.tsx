@@ -854,3 +854,15 @@ describe('Spoilage per day stacked by pulquería', () => {
     expect(chart('Spoilage per day').data.datasets.map((d) => d.label)).toEqual(['Name 1', 'Name 2', 'Diez'])
   })
 })
+
+describe('the leading pulquería on the console (spec §8.5, §12.5)', () => {
+  it('names who leads, as the players read it', () => {
+    renderConsole({ hostView: hostView(true, { profit_leaders: ['P2'] }) })
+    expect(screen.getByRole('status', { name: 'Leading pulquería' })).toHaveTextContent('Leading pulquería: La Chula')
+  })
+
+  it('shows nothing before day 1 resolves', () => {
+    renderConsole({ hostView: hostView(true, { profit_leaders: null }) })
+    expect(screen.queryByRole('status', { name: 'Leading pulquería' })).not.toBeInTheDocument()
+  })
+})
