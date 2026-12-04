@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react'
 import { beforeEach, describe, expect, it } from 'vitest'
 import LeaderCard from '../components/game/LeaderCard'
 import { INITIAL_STATE, useGameStore } from '../store/gameStore'
-import { joinNames, leaderMessage } from '../utils/profitLeader'
+import { joinNames, LEADER_BASIS, leaderMessage } from '../utils/profitLeader'
 
 /**
  * The leading-pulquería card (spec §8.5, §13.7, D57). The server decides who leads and sends aliases; the client only
@@ -61,6 +61,13 @@ describe('LeaderCard', () => {
     expect(screen.getByRole('status', { name: 'Leading pulquería' })).toHaveTextContent('You are the leading pulquería')
     rerender(<LeaderCard leaders={null} nameOf={nameOf} me="P1" />)
     expect(container).toBeEmptyDOMElement()
+  })
+
+  it('explains the basis below the message', () => {
+    render(<LeaderCard leaders={['P2']} nameOf={nameOf} me="P1" />)
+    const card = screen.getByRole('status', { name: 'Leading pulquería' })
+    expect(card.firstElementChild).toHaveTextContent('Leading pulquería: La Chula')
+    expect(card.lastElementChild).toHaveTextContent(LEADER_BASIS)
   })
 
   it('shows no amount', () => {

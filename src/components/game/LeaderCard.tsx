@@ -1,6 +1,6 @@
 import { Trophy } from 'lucide-react'
 import type { ReactElement } from 'react'
-import { leaderMessage } from '../../utils/profitLeader'
+import { LEADER_BASIS, leaderMessage } from '../../utils/profitLeader'
 
 interface LeaderCardProps {
   /** `profit_leaders`: aliases, several on a tie. */
@@ -17,16 +17,16 @@ export default function LeaderCard({ leaders, nameOf, me }: LeaderCardProps): Re
   if (message === null) return null
   const leading = me !== null && (leaders ?? []).includes(me)
   return (
-    <p
+    <div
       role="status"
       aria-label="Leading pulquería"
-      className={[
-        'flex items-center gap-2 rounded-md border border-border bg-inset px-4 py-3 text-base',
-        leading ? 'font-semibold text-ink' : 'text-ink-muted',
-      ].join(' ')}
+      className="flex flex-col gap-1 rounded-md border border-border bg-inset px-4 py-3"
     >
-      <Trophy size={18} aria-hidden="true" className="shrink-0 text-ochre" />
-      {message}
-    </p>
+      <p className={['flex items-center gap-2 text-base', leading ? 'font-semibold text-ink' : 'text-ink-muted'].join(' ')}>
+        <Trophy size={18} aria-hidden="true" className="shrink-0 text-ochre" />
+        {message}
+      </p>
+      <p className="text-xs text-ink-muted">{LEADER_BASIS}</p>
+    </div>
   )
 }

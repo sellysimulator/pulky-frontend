@@ -5,6 +5,9 @@
  * into words. An alias is shown as its display name and never compared by name: names may repeat.
  */
 
+/** The card's footnote: what "leading" is measured on (spec §13.7). */
+export const LEADER_BASIS = 'Leading pulquería is based on profit since the start of the game.'
+
 /** "Ana", "Ana and Luis", "Ana, Luis and Eva". */
 export function joinNames(names: string[]): string {
   if (names.length <= 1) return names[0] ?? ''
