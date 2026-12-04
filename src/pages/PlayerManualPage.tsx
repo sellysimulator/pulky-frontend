@@ -331,6 +331,11 @@ const BODY: ManualPageSpec[] = [
           they can take your cash below zero. Then you can only submit a decision that costs nothing until cash recovers, while
           your backlog grows.
         </p>
+        <p>
+          <strong>Who leads.</strong> Profits stay private until the game ends: nobody sees your cash, your profit or a rank.
+          After each day Day stats names the pulquería with the highest profit so far, and everyone tied for it, without the
+          amount. The final ranking also counts what your stock fetches at the end.
+        </p>
       </>
     ),
   },
@@ -518,6 +523,8 @@ const BODY: ManualPageSpec[] = [
             <>
               <strong>Day stats</strong>: the day and weekday, the weekday strip, your demand, the spot price, your reputation,
               your cash and who is still deciding, plus the disruption warning and the Shared transport chip when they apply.
+              From day 2 it also names the pulquería that leads on profit so far (<strong>You are the leading pulquería</strong>{' '}
+              when it is you), by name only, unless the host turned it off.
             </>,
             <>
               <strong>Yesterday</strong>: your demand, sales, backlog, spoilage, profit, the refrigeration and the peer market,

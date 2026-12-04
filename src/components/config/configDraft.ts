@@ -8,7 +8,7 @@ export type SectionId = 'game' | 'demand' | 'reputation' | 'supplier' | 'stock' 
 
 /** Spec §9.1 table order, per section. `random_seed` has no control. Insurance keys live in the calculator. */
 export const SECTION_PATHS: Record<SectionId, string[]> = {
-  game: ['max_players', 'duration_days', 'starting_cash'],
+  game: ['max_players', 'duration_days', 'starting_cash', 'show_profit_leader'],
   demand: [
     'demand.per_player_peak',
     'demand.weekday_peak.from',
@@ -109,7 +109,7 @@ export function leafPaths(config: object): string[] {
 
 /** The section a field path belongs to, or null when it matches none. */
 export function sectionOf(path: string): SectionId | null {
-  if (['max_players', 'duration_days', 'starting_cash'].includes(path)) return 'game'
+  if (['max_players', 'duration_days', 'starting_cash', 'show_profit_leader'].includes(path)) return 'game'
   const head = path.split('.')[0]
   switch (head) {
     case 'demand':

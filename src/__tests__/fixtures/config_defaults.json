@@ -4,6 +4,7 @@
     "duration_days": 14,
     "starting_cash": 5000.0,
     "random_seed": null,
+    "show_profit_leader": true,
     "demand": {
       "per_player_peak": 25.0,
       "weekday_peak": {
@@ -101,6 +102,14 @@
       "max": 9007199254740991,
       "nullable": true,
       "players": "secret",
+      "hidden_default": false
+    },
+    "show_profit_leader": {
+      "type": "bool",
+      "min": null,
+      "max": null,
+      "nullable": false,
+      "players": "not_shown",
       "hidden_default": false
     },
     "demand.per_player_peak": {

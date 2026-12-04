@@ -335,6 +335,27 @@ function build(): Record<string, HelpEntry> {
         </Example>
       )),
     },
+    show_profit_leader: {
+      label: 'Show the Leading Pulquería',
+      formula: () => (
+        <Formula>
+          {'profit so far = Σ profit of the resolved days\nleaders = every pulquería with the highest profit so far, to the cent'}
+        </Formula>
+      ),
+      effect:
+        'When on, every player sees which pulquería leads on profit so far after each day, by name only: no amounts and no ranks until the game ends. You see it in the console either way.',
+      example: () => (
+        <Example>
+          <List
+            items={[
+              'The leader reads: You are the leading pulquería.',
+              'Everyone else reads: Leading pulquería: Don Agave.',
+              'On a tie: Don Agave and La Chula are tied for the lead.',
+            ]}
+          />
+        </Example>
+      ),
+    },
     'demand.per_player_peak': {
       label: 'Demand per player on a peak day (λ)',
       formula: (cfg) => (
@@ -850,7 +871,7 @@ function build(): Record<string, HelpEntry> {
         <Formula>{'config_public = the five shown keys only\nsecret keys appear in no player payload'}</Formula>
       ),
       effect:
-        "Players see five settings: the retail price, the transport cost per unit, the conservation cost and its extra nights, and whether the peer market is on. They learn the rest by playing, from the brief, their cellar and their ledger, and never see the seed or the risk odds. The risk odds' defaults are hidden from hosts too: their fields read Default (hidden) until the game ends, and the results reveal them.",
+        "Players see five settings: the retail price, the transport cost per unit, the conservation cost and its extra nights, and whether the peer market is on. They learn the rest by playing, from the brief, their cellar and their ledger, and never see the seed or the risk odds. Unless you turn Show the Leading Pulquería off, they also see who leads on profit so far, by name only. The risk odds' defaults are hidden from hosts too: their fields read Default (hidden) until the game ends, and the results reveal them.",
       example: () => (
         <Example>
           <P>Shown to players:</P>

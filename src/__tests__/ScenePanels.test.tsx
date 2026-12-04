@@ -470,3 +470,10 @@ describe('on a phone (§13.11.7)', () => {
     expect(section).not.toHaveAttribute('data-phone-panel')
   })
 })
+
+describe('the Day stats panel carries the leading-pulquería card (D51, spec §8.5)', () => {
+  it('shows it in the 3D drawer as on the 2D board', () => {
+    mount('day-stats', { view: makeView({ profit_leaders: ['P1'] }) })
+    expect(screen.getByRole('status', { name: 'Leading pulquería' })).toHaveTextContent('You are the leading pulquería')
+  })
+})

@@ -38,6 +38,13 @@ npx tsc -b && npx eslint . && npm test -- --coverage && npm run build   # npm ru
   A new figure is a new server field. Allowed here: formatting, layout, chart scales and
   axes, sorting and filtering. `src/game/configMath.ts` and `src/game/estimates.ts` are
   gone on purpose; do not bring them back.
+- **The leading-pulquería card** (spec §8.5, §13.7, D57): `components/game/LeaderCard.tsx`
+  words the server's `profit_leaders` with `utils/profitLeader.ts` (the copy is spec §13.7's,
+  word for word, footnote `LEADER_BASIS` included; no amount, no emoji). It sits in `DayStats`, so the 3D Day stats panel and the
+  phone show it too (D51), and at the top of `HostConsole` (never in Presentation mode). It is
+  read straight from `playerView` / `hostView`; null shows nothing. The host's switch is
+  `show_profit_leader` in the Game section (`configDraft.ts`, DOCS entry **Show the Leading
+  Pulquería**).
 - Limits come from `GET /config/defaults` (`useLimits()`), hidden defaults stay null in
   the host's config (spec §9.3), and the store's game state is written only by socket
   handlers (`src/api/socketHandlers.ts`) and the REST loaders. Components write only two UI
