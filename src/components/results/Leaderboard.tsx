@@ -11,17 +11,22 @@ interface LeaderboardProps {
   view: ResultsView
   revealedByDefault: boolean
   myAlias: string | null
+  /** Told when Reveal is pressed, so the highlights below can follow (spec §13.8). */
+  onReveal?: () => void
 }
 
 /** Block 1 of spec §13.8: one card per pulquería by rank; the profits wait for Reveal when the host projects. */
-export default function Leaderboard({ view, revealedByDefault, myAlias }: LeaderboardProps): ReactElement {
+export default function Leaderboard({ view, revealedByDefault, myAlias, onReveal }: LeaderboardProps): ReactElement {
   const [revealed, setRevealed] = useState(revealedByDefault)
   return (
     <SectionCard
       title="1. Leaderboard"
       actions={
         revealed ? undefined : (
-          <Button variant="primary" size="lg" onClick={() => setRevealed(true)}>
+          <Button variant="primary" size="lg" onClick={() => {
+              setRevealed(true)
+              onReveal?.()
+            }}>
             Reveal
           </Button>
         )

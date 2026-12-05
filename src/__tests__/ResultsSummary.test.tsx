@@ -184,6 +184,22 @@ describe('block 1 inside the summary', () => {
     expect(screen.queryByRole('button', { name: 'Reveal' })).not.toBeInTheDocument()
   })
 
+  it('shows the highlights to the host only once Reveal is pressed', () => {
+    const view = { ...makeView(), highlights: { highest_profit: ['P2'], lowest_peak_backlog: ['P2'], lowest_waste_rate: ['P2'] } }
+    renderSummary({ view, viewer: HOST })
+    expect(screen.queryByRole('heading', { name: 'Highlights' })).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Reveal' }))
+    const section = screen.getByRole('region', { name: 'Highlights' })
+    expect(before(screen.getByRole('heading', { name: /^1\. Leaderboard/ }), section)).toBe(true)
+    expect(before(section, screen.getByText(CHART_TITLE))).toBe(true)
+  })
+
+  it('shows the highlights to a player on the first render', () => {
+    const view = { ...makeView(), highlights: { highest_profit: ['P2'], lowest_peak_backlog: ['P2'], lowest_waste_rate: ['P2'] } }
+    renderSummary({ view, viewer: PLAYER })
+    expect(screen.getByRole('region', { name: 'Highlights' })).toBeInTheDocument()
+  })
+
   it('marks the viewer\'s own pulquería with You', () => {
     renderSummary({ viewer: PLAYER })
     const chips = onScreen('You')

@@ -647,6 +647,17 @@ export interface GameStats {
   market: MarketStats
 }
 
+/**
+ * The summary's highlights (spec §13.8, D58): for each measure, every alias tied
+ * for the best figure, in seat order. The server picks them; a payload from a
+ * server that predates them has none.
+ */
+export interface ResultsHighlights {
+  highest_profit: string[]
+  lowest_peak_backlog: string[]
+  lowest_waste_rate: string[]
+}
+
 // ---------------------------------------------------------------- REST
 
 /** `GET /games/id/{public_id}/results` (spec §13.4). */
@@ -660,6 +671,8 @@ export interface ResultsResponse {
   finished_at: string
   leaderboard: LeaderboardRow[]
   stats: GameStats
+  /** Spec §13.8, D58. Absent from an older server. */
+  highlights?: ResultsHighlights
   /** The full config the game ran with, the hidden defaults revealed (spec §9.3). */
   config?: GameConfig
 }
@@ -861,6 +874,8 @@ export interface GameFinishedPayload {
   ended_early: boolean
   leaderboard: LeaderboardRow[]
   stats: GameStats
+  /** Spec §13.8, D58. Absent from an older server. */
+  highlights?: ResultsHighlights
   /** The full config the game ran with, the hidden defaults revealed (spec §9.3). */
   config?: GameConfig
 }

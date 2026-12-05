@@ -1,4 +1,4 @@
-import type { ReactElement } from 'react'
+import { useState, type ReactElement } from 'react'
 import DebriefNotes from './DebriefNotes'
 import DecisionsCharts from './DecisionsCharts'
 import DemandSupplyChart from './DemandSupplyChart'
@@ -7,6 +7,7 @@ import GuestClaimPrompt from './GuestClaimPrompt'
 import Leaderboard from './Leaderboard'
 import PlayAgainButton from './PlayAgainButton'
 import RatioTable from './RatioTable'
+import ResultsHighlights from './ResultsHighlights'
 import type { ResultsView } from './resultsView'
 import SectionCard from '../shared/SectionCard'
 import WherePulqueWent from './WherePulqueWent'
@@ -23,11 +24,23 @@ interface ResultsSummaryProps {
 
 /** The six blocks of spec §13.8, in order, built from one `ResultsView`. */
 export default function ResultsSummary({ view, viewer, showActions }: ResultsSummaryProps): ReactElement {
+  // The highlights wait for the same Reveal as the profits: they would answer "who did best?".
+  const [revealed, setRevealed] = useState(!viewer.isHost)
   return (
     <div className="flex flex-col gap-6">
       <div className="print:break-inside-avoid">
-        <Leaderboard view={view} revealedByDefault={!viewer.isHost} myAlias={viewer.myAlias} />
+        <Leaderboard
+          view={view}
+          revealedByDefault={!viewer.isHost}
+          myAlias={viewer.myAlias}
+          onReveal={() => setRevealed(true)}
+        />
       </div>
+      {revealed ? (
+        <div className="print:hidden">
+          <ResultsHighlights view={view} />
+        </div>
+      ) : null}
       <div className="print:break-inside-avoid">
         <DemandSupplyChart view={view} />
       </div>

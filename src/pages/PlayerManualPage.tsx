@@ -751,7 +751,7 @@ const BODY: ManualPageSpec[] = [
           'If the host ends the game early, the open day is dropped. Your cellar and the units in transit are sold at the salvage price, insurance refunds owed are paid, and futures not yet shipped are refunded.',
           <>
             Your board shows <strong>The game is over</strong> with a link to <strong>See the results</strong>: the leaderboard,
-            the chart of demand against supply, where your pulque went, and your ratios.
+            the highlights (highest profit, lowest peak backlog, lowest waste rate), the chart of demand against supply, where your pulque went, and your ratios.
           </>,
           'Played as a guest? The results page lets you sign in with Google and save the game to your profile.',
         ]}

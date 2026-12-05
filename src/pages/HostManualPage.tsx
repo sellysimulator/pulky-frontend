@@ -426,7 +426,8 @@ const BODY: ManualPageSpec[] = [
           items={[
             <>
               <strong>Leaderboard</strong>, the profits hidden until you press <strong>Reveal</strong>, so the class can guess
-              first.
+              first. Reveal also shows the <strong>Highlights</strong>: who had the highest profit, the lowest peak backlog and
+              the lowest waste rate. Use them to make the point that profit alone does not decide who played best.
             </>,
             <>
               <strong>The chart</strong>: market demand against pulque delivered, sold and spoiled, and backlog. Turn the series
