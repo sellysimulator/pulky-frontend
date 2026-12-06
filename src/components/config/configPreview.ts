@@ -47,6 +47,7 @@ export function useConfigPreviewRequest(draft: GameConfig | null): ConfigPreview
   const [latest, setLatest] = useState<ConfigPreview | null>(null)
   const [busyKey, setBusyKey] = useState<string | null>(null)
 
+  // react-doctor-disable-next-line react-doctor/effect-needs-cleanup -- the cleanup clears `timer`, which a 429 retry reassigns, and `cancelled` stops any further retry
   useEffect(() => {
     if (key === null) return
     let cancelled = false

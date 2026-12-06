@@ -50,6 +50,7 @@ export function BackendStatusProvider({
   const [httpStatus, setHttpStatus] = useState<number | null>(null)
   const probeNow = useRef<() => Promise<void>>(async () => undefined)
 
+  // react-doctor-disable-next-line react-doctor/effect-needs-cleanup -- the cleanup clears the clock and the reassigned `retry` timer, and `cancelled` stops new probes
   useEffect(() => {
     let cancelled = false
     let awake = false

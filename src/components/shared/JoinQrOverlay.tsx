@@ -44,6 +44,7 @@ export default function JoinQrOverlay({ roomCode, link, onClose }: JoinQrOverlay
   }
 
   return (
+    // react-doctor-disable-next-line react-doctor/no-noninteractive-element-interactions -- backdrop click on a modal <dialog>; Escape and the Close button do the same for keyboard users
     <dialog
       ref={ref}
       aria-label={`QR code to join room ${roomCode}`}

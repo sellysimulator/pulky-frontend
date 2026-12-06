@@ -63,6 +63,7 @@ export default function RadioCards<T extends string | number>({
                   {o.label}
                 </span>
                 {o.lines?.map((line, i) => (
+                  // react-doctor-disable-next-line react-doctor/no-array-index-as-key -- static list
                   <span key={i} className="text-sm text-ink-muted tabular-nums">
                     {line}
                   </span>

@@ -2,7 +2,7 @@ import type { ChartConfiguration } from 'chart.js'
 import type { PublicDayResults } from '../../types/game'
 import { formatPercent } from '../../utils/format'
 import { CHART_COLORS, hatched, pulqueriaStyle } from '../charts/chartSetup'
-import { resultsRows } from './ResultsTable'
+import { resultsRows } from './resultsRows'
 
 const aliasNumber = (alias: string): number => Number(/^P(\d+)$/.exec(alias)?.[1] ?? Number.MAX_SAFE_INTEGER)
 

@@ -17,6 +17,7 @@ interface LeaderboardProps {
 
 /** Block 1 of spec §13.8: one card per pulquería by rank; the profits wait for Reveal when the host projects. */
 export default function Leaderboard({ view, revealedByDefault, myAlias, onReveal }: LeaderboardProps): ReactElement {
+  // react-doctor-disable-next-line react-doctor/no-derived-useState -- the prop is only the initial state: Reveal sets it once and it never goes back
   const [revealed, setRevealed] = useState(revealedByDefault)
   return (
     <SectionCard

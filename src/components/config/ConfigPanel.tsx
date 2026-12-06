@@ -34,6 +34,7 @@ export default function ConfigPanel({ roomCode, hostSecret, locked }: ConfigPane
   // A check the rate limit refused (429) keeps the edit unsent and asks again after its Retry-After.
   const [busy, setBusy] = useState(false)
   const [draft, setDraft] = useState<GameConfig | null>(null)
+  // react-doctor-disable-next-line react-doctor/rerender-state-only-in-handlers -- `unsent` is read during render: the draft follows the store only while it is false
   const [unsent, setUnsent] = useState(false)
   const [seenStore, setSeenStore] = useState<GameConfig | null>(null)
   const [errors, setErrors] = useState<FieldIssue[]>([])

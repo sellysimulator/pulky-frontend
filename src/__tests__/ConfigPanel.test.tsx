@@ -608,6 +608,25 @@ describe('errors and warnings at their field', () => {
     for (const s of SECTIONS) expect(sectionOf(s).contains(msg)).toBe(false)
   })
 
+  it('shows the same message twice as two alerts, with no duplicate-key warning', async () => {
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined)
+    vi.mocked(validateConfig).mockResolvedValue({
+      ok: false,
+      errors: [
+        { field: 'stock.mystery', message: 'Mystery stock problem.' },
+        { field: 'stock.other', message: 'Mystery stock problem.' },
+      ],
+      warnings: [],
+    })
+    await mount()
+    edit('stock.max_days', 5)
+    await advance(400)
+    await advance(0)
+    expect(within(sectionOf('Stock')).getAllByText('Mystery stock problem.')).toHaveLength(2)
+    expect(consoleError.mock.calls.flat().join(' ')).not.toMatch(/same key/)
+    consoleError.mockRestore()
+  })
+
   it('shows a warning with no control in a status alert, not blocking', async () => {
     vi.mocked(validateConfig).mockResolvedValue({
       ok: true,
