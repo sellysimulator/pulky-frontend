@@ -8,7 +8,7 @@ import ChartBox from '../shared/ChartBox'
 import DataTable, { type Column } from '../shared/DataTable'
 import Legend from '../shared/Legend'
 import StatTile from '../shared/StatTile'
-import type { ResultsRow } from './ResultsTable'
+import type { ResultsRow } from './resultsRows'
 import { buildShareBarsConfig, shareRows } from './shareBarsConfig'
 
 const SPARK_WIDTH = 96
