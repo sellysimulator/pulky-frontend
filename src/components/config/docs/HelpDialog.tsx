@@ -53,6 +53,7 @@ export default function HelpDialog({ entryKey, config, open, onClose }: HelpDial
   }
 
   return (
+    // react-doctor-disable-next-line react-doctor/no-noninteractive-element-interactions -- backdrop click on a modal <dialog>; Escape and the Close button do the same for keyboard users
     <dialog
       ref={ref}
       aria-labelledby={titleId}

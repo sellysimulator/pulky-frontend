@@ -7,6 +7,7 @@ export function Bullets({ items }: { items: ReactNode[] }): ReactElement {
   return (
     <ul className="flex list-disc flex-col gap-2 pl-5">
       {items.map((item, i) => (
+        // react-doctor-disable-next-line react-doctor/no-array-index-as-key -- static list
         <li key={i}>{item}</li>
       ))}
     </ul>
@@ -18,6 +19,7 @@ export function Steps({ items, start = 1 }: { items: ReactNode[]; start?: number
   return (
     <ol start={start} className="flex list-decimal flex-col gap-2 pl-5">
       {items.map((item, i) => (
+        // react-doctor-disable-next-line react-doctor/no-array-index-as-key -- static list
         <li key={i}>{item}</li>
       ))}
     </ol>

@@ -55,6 +55,7 @@ export default function ConfirmDialog({
   }
 
   return (
+    // react-doctor-disable-next-line react-doctor/no-noninteractive-element-interactions -- backdrop click on a modal <dialog>; Escape and the Cancel button do the same for keyboard users
     <dialog
       ref={ref}
       aria-labelledby={titleId}

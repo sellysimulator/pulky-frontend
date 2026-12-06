@@ -25,6 +25,7 @@ interface ResultsSummaryProps {
 /** The six blocks of spec §13.8, in order, built from one `ResultsView`. */
 export default function ResultsSummary({ view, viewer, showActions }: ResultsSummaryProps): ReactElement {
   // The highlights wait for the same Reveal as the profits: they would answer "who did best?".
+  // react-doctor-disable-next-line react-doctor/no-derived-useState -- the viewer is only the initial state: Reveal sets it once and it never goes back
   const [revealed, setRevealed] = useState(!viewer.isHost)
   return (
     <div className="flex flex-col gap-6">

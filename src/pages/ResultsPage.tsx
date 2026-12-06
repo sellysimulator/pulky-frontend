@@ -62,6 +62,7 @@ export default function ResultsPage(): ReactElement {
   const key = publicId
   const [outcome, setOutcome] = useState<Outcome | null>(null)
 
+  // react-doctor-disable-next-line react-doctor/effect-needs-cleanup -- the cleanup clears the reassigned retry `timer`, and `cancelled` stops further attempts
   useEffect(() => {
     if (liveView !== null) return
     let cancelled = false

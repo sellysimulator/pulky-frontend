@@ -361,6 +361,7 @@ const BODY: ManualPageSpec[] = [
     content: (
       <>
         <p>Your console shows, live:</p>
+        {/* react-doctor-disable-next-line react-doctor/duplicate-jsx-subtree -- manual prose: the copies share the Bullets shape, not the text */}
         <Bullets
           items={[
             <>

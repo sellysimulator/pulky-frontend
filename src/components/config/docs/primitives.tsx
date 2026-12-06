@@ -20,6 +20,7 @@ export function List({ items }: { items: ReactNode[] }): ReactElement {
   return (
     <ul className="list-disc space-y-1 pl-5 text-base text-ink">
       {items.map((item, i) => (
+        // react-doctor-disable-next-line react-doctor/no-array-index-as-key -- static list
         <li key={i}>{item}</li>
       ))}
     </ul>
