@@ -56,6 +56,14 @@ describe('the same game from the two sources', () => {
     expect('config' in stored()).toBe(false)
   })
 
+  it('carries the highlights from both sources alike, and none when the payload has none (spec §13.8)', () => {
+    const highlights = { highest_profit: ['P2'], lowest_peak_backlog: ['P1', 'P3'], lowest_waste_rate: [] }
+    expect(live({ ...makeFinished(), highlights }).highlights).toEqual(highlights)
+    expect(stored({ ...makeResponse(), highlights }).highlights).toEqual(highlights)
+    expect('highlights' in live()).toBe(false)
+    expect('highlights' in stored()).toBe(false)
+  })
+
   it('sets started_at and finished_at only from a response', () => {
     const a = live()
     const b = stored()

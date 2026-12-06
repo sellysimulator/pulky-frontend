@@ -120,6 +120,11 @@ npx tsc -b && npx eslint . && npm test -- --coverage && npm run build   # npm ru
   `socketHandlers.ts`) and shows "Game N (CODE): <message>" on that card until a summary shows it
   started; anything else stays a global alert. After **Start all**, "Started X of Y games." (plus
   "Z couldn't start, see their cards.") is counted from `refresh()`'s answer.
+- **Highlights** (spec §13.8, D58): `components/results/ResultsHighlights.tsx` renders the server's
+  `highlights` (aliases for highest profit, lowest peak backlog, lowest waste rate) as three alike cards
+  between the leaderboard and block 2, unnumbered, `print:hidden`. `ResultsSummary` holds the revealed state
+  (`Leaderboard`'s `onReveal`), so it shows exactly when the profits do. No amount, rank, trophy, emoji or
+  winner colour; it compares nothing itself; an empty list drops its card, no `highlights` drops the section.
 - **Export is open to every results viewer** (spec §13.8 block 6): `ExportControls` shows for host,
   player and stranger alike and sends no host secret. Its once-per-session lock
   (`pulky.exported.<id>.<format>`, sessionStorage) is UX only; the server's per-IP export limit is

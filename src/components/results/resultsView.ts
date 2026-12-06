@@ -1,4 +1,13 @@
-import type { GameConfig, GameFinishedPayload, GameStats, IncotermTier, PulqueFlow, ResultsResponse, Weekday } from '../../types/game'
+import type {
+  GameConfig,
+  GameFinishedPayload,
+  GameStats,
+  IncotermTier,
+  PulqueFlow,
+  ResultsHighlights,
+  ResultsResponse,
+  Weekday,
+} from '../../types/game'
 
 /** Spec §13.8, field for field. The peer fields are optional: a stored payload without them renders no peer segment, column or chart. */
 export interface PulqueriaResultView {
@@ -83,6 +92,8 @@ export interface ResultsView {
     peer_avg_price?: (number | null)[]
   }
   players: PulqueriaResultView[]
+  /** Spec §13.8, D58: absent when the payload carries none, never faked. */
+  highlights?: ResultsHighlights
 }
 
 const PLAYER_KEYS = [
@@ -225,6 +236,7 @@ export function resultsViewFromLive(
       ended_early: p.ended_early,
     }),
     ...(p.config ? { config: p.config } : {}),
+    ...(p.highlights ? { highlights: p.highlights } : {}),
   }
 }
 
@@ -241,5 +253,6 @@ export function resultsViewFromResponse(r: ResultsResponse): ResultsView {
     started_at: r.started_at,
     finished_at: r.finished_at,
     ...(r.config ? { config: r.config } : {}),
+    ...(r.highlights ? { highlights: r.highlights } : {}),
   }
 }
