@@ -24,6 +24,19 @@ npm run dev        # proxies /api and /socket.io to localhost:8080
 npx tsc -b && npx eslint . && npm test -- --coverage && npm run build   # npm run test:watch watches
 ```
 
+## react-doctor
+
+`npx react-doctor@0.9.23 . --no-telemetry` must report 0 diagnostics. Its config is
+`doctor.config.json`, the same in all four games. Rules off, and why:
+`no-high-complexity-react-function`, `no-giant-component` (style metrics; splitting components is
+separate work), `prefer-dynamic-import` (pages and charts load eagerly, spec §13.6; a lazy chunk can
+fail to load after a deploy mid-session), `js-set-map-lookups`, `js-index-maps` (the collections are
+tiny), `auth-token-in-web-storage` (the stored value is the game session token, not a credential);
+`only-export-components` is off for `src/pages/**` only (the `route` export beside each page). Move
+any other non-component export to a sibling `.ts` file. A verified false positive or an intentional
+pattern is suppressed on the line above, with a reason specific to the code:
+`// react-doctor-disable-next-line react-doctor/<rule> -- <reason>` (`{/* … */}` inside JSX).
+
 ## Rules not to break
 
 - **No game formula in the client** (spec §0.5 invariant 7, D54). Every figure a screen
