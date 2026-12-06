@@ -79,17 +79,27 @@ function orphans(issues: FieldIssue[]): Map<SectionId | null, FieldIssue[]> {
   return out
 }
 
+/** Each issue with a key: its message and how many times that message came before, so a repeat never collides. */
+function keyed(issues: FieldIssue[], prefix: string): Array<{ key: string; issue: FieldIssue }> {
+  const seen = new Map<string, number>()
+  return issues.map((issue) => {
+    const n = seen.get(issue.message) ?? 0
+    seen.set(issue.message, n + 1)
+    return { key: `${prefix}${n}:${issue.message}`, issue }
+  })
+}
+
 function IssueAlerts({ errors, warnings }: { errors: FieldIssue[]; warnings: FieldIssue[] }): ReactElement | null {
   if (errors.length === 0 && warnings.length === 0) return null
   return (
     <div className="flex flex-col gap-3 pb-3">
-      {errors.map((issue, i) => (
-        <InlineAlert key={`e${i}`} tone="danger" title={titleOf(issue.field)}>
+      {keyed(errors, 'e').map(({ key, issue }) => (
+        <InlineAlert key={key} tone="danger" title={titleOf(issue.field)}>
           {issue.message}
         </InlineAlert>
       ))}
-      {warnings.map((issue, i) => (
-        <InlineAlert key={`w${i}`} tone="warning" title={titleOf(issue.field)}>
+      {keyed(warnings, 'w').map(({ key, issue }) => (
+        <InlineAlert key={key} tone="warning" title={titleOf(issue.field)}>
           {issue.message}
         </InlineAlert>
       ))}
