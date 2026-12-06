@@ -1,6 +1,6 @@
 import { useFrame, useThree } from '@react-three/fiber'
 import type { Camera } from 'three'
-import { useEffect, useRef, type MutableRefObject } from 'react'
+import { useEffect, useRef, useState, type MutableRefObject } from 'react'
 import { HALL, type StationId } from '../sceneLayout'
 import type { SceneStation } from '../sceneModel'
 import { createChangeReporter, isHeld, nearestStation, stepMotion, type MotionState } from '../playerMotion'
@@ -27,7 +27,9 @@ function walk(state: MotionState, camera: Camera, delta: number): void {
 /** Walks the camera. It sets no React state: the one report out is the change reporter's. */
 export default function PlayerController({ motion, enabled, stations, onNearChange }: PlayerControllerProps): null {
   const camera = useThree((state) => state.camera)
-  const report = useRef(createChangeReporter<StationId | null>(onNearChange, null))
+  // Built once (lazy useState initialiser); the effect below replaces it when `onNearChange` changes.
+  const [initialReport] = useState(() => createChangeReporter<StationId | null>(onNearChange, null))
+  const report = useRef(initialReport)
 
   useEffect(() => {
     report.current = createChangeReporter<StationId | null>(onNearChange, null)

@@ -34,7 +34,9 @@ export default function Board3D(props: BoardViewProps): ReactElement {
   const [near, setNear] = useState<StationId | null>(null)
   const [ready, setReady] = useState(false)
   const [contextLost, setContextLost] = useState(false)
-  const motion = useRef<MotionState>(createMotionState())
+  // Built once: a lazy useState initialiser, so no render after the first builds and drops another state.
+  const [initialMotion] = useState(createMotionState)
+  const motion = useRef<MotionState>(initialMotion)
   const scene = useRef<HTMLDivElement>(null)
   const opener = useRef<HTMLElement | null>(null)
   const drag = useRef<{ id: number; x: number; y: number } | null>(null)
